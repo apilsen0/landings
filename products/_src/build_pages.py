@@ -12,6 +12,16 @@ from products_3 import PRODUCTS as P3
 ALL = P1 + P2 + P3
 BY = {p["slug"]: p for p in ALL}
 
+# Google Analytics 4 — вставляется сразу после <head> на каждой странице продукта
+GA = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N5QPPWBTS9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N5QPPWBTS9');
+</script>"""
+
 def e(s):
     return html.escape(s, quote=False)
 
@@ -160,6 +170,7 @@ def render(p):
     return f"""<!DOCTYPE html>
 <html lang="ru">
 <head>
+{GA}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{e(p["title"])}</title>
